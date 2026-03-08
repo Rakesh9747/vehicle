@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logout</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #ffe6e6;
+      text-align: center;
+      padding: 100px;
+    }
+    h2 { color: #cc0000; }
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      background-color: #004d99;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <h2>You have been logged out successfully.</h2>
+  <a href="{% url 'login' %}">Go to Login</a>
+</body>
+</html>

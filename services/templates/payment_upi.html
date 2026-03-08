@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+.upi-box {
+  max-width: 400px;
+  margin: 40px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.qr {
+  width: 220px;
+  margin: 20px auto;
+}
+.pay-btn {
+  padding: 12px;
+  width: 100%;
+  background: #16a34a;
+  color: white;
+  border: none;
+  font-size: 17px;
+  border-radius: 8px;
+}
+</style>
+
+<div class="upi-box">
+  <h2>Scan & Pay (UPI)</h2>
+  <p>Amount: <strong>₹{{ invoice.total_amount }}</strong></p>
+
+  <img class="qr"
+src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=upi%3A%2F%2Fpay%3Fpa%3D9347692067%40ybl%26pn%3DD%2520RAKESH%26am%3D{{ amount }}%26cu%3DINR" />
+
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="pay-btn">I Have Paid</button>
+  </form>
+</div>
+
+{% endblock %}

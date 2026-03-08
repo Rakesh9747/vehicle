@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .jobs-wrapper {
+        max-width: 1000px;
+        margin: 30px auto;
+        background: #ffffff;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        font-family: 'Poppins', sans-serif;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #2563eb;
+        font-weight: 600;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        font-size: 14px;
+    }
+
+    th {
+        background: #2563eb;
+        color: white;
+        padding: 12px;
+        font-size: 15px;
+        letter-spacing: .5px;
+    }
+
+    td {
+        padding: 12px;
+        border-bottom: 1px solid #e5e7eb;
+        text-align: center;
+    }
+
+    tr:hover {
+        background: #f3f4f6;
+    }
+
+    .status-pill {
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        color: white;
+    }
+
+    .pending { background: #f97316; }
+    .inprogress { background: #0ea5e9; }
+    .completed { background: #16a34a; }
+</style>
+
+<div class="jobs-wrapper">
+    <h2>Assigned Jobs</h2>
+
+    <table>
+        <tr>
+            <th>Appointment ID</th>
+            <th>Customer</th>
+             <th>Vehicle</th>
+            <th>Service</th>
+            <th>Mechanic</th>
+            <th>Status</th>
+        </tr>
+
+        {% for job in assigned_jobs %}
+        <tr>
+            <td>{{ job.app_id }}</td>
+              
+            <td>{{ job.customer.name }}</td>
+            <td>{{ job.vehicle_number }}</td>
+            <td>{{ job.service.name }}</td>
+            <td>{{ job.mechanic.name }}</td>
+
+            <td>
+                {% if job.status == "Scheduled" %}
+                    <span class="status-pill pending">Scheduled</span>
+
+                {% elif job.status == "In Progress" %}
+                    <span class="status-pill inprogress">In Progress</span>
+
+                {% elif job.status == "Completed" %}
+                    <span class="status-pill completed">Completed</span>
+
+                {% else %}
+                    {{ job.status }}
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" style="text-align:center;">No assigned jobs found.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

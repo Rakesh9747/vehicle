@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+  .admin-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .admin-sidebar {
+    background: #111827;
+    color: #e5e7eb;
+    border-radius: 12px;
+    padding: 20px;
+    height: fit-content;
+  }
+
+  .admin-sidebar h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 20px;
+  }
+
+  .admin-sidebar a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    color: #e5e7eb;
+    text-decoration: none;
+    font-size: 15px;
+  }
+
+  .admin-sidebar a:hover {
+    background: #1f2937;
+  }
+
+  .admin-main {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  .admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+  }
+
+  .admin-header h2 {
+    margin: 0;
+  }
+
+  .admin-header span {
+    color: #6b7280;
+    font-size: 14px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+  }
+
+  .stat-card {
+    background: #f9fafb;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: left;
+    border: 1px solid #e5e7eb;
+  }
+
+  .stat-card h3 {
+    margin: 0;
+    font-size: 26px;
+    color: #2563eb;
+  }
+
+  .stat-card p {
+    margin: 6px 0 0;
+    color: #6b7280;
+    font-size: 14px;
+  }
+
+  .stat-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    margin-bottom: 5px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 14px;
+  }
+
+  th, td {
+    border-bottom: 1px solid #e5e7eb;
+    padding: 10px;
+    text-align: center;
+  }
+
+  th {
+    background: #2563eb;
+    color: white;
+  }
+
+  tr:hover {
+    background: #f3f4f6;
+  }
+
+  
+
+  .pill-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    color: white;
+  }
+
+  .pill-pending { background: #f97316; }
+  .pill-progress { background: #0ea5e9; }
+  .pill-completed { background: #16a34a; }
+</style>
+
+<div class="admin-layout">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar">
+    <h3>Admin Panel</h3>
+    <span style="font-size:13px; color:#9ca3af;">Welcome, {{ user.username }}</span>
+    <hr style="border-color:#374151; margin:10px 0 15px;">
+
+    <a href="{% url 'admin_dashboard' %}"> Dashboard</a>
+    <a href="{% url 'total_users' %}"> Customers </a>
+    <a href="{% url 'manage_mechanics' %}"> Mechanic </a>
+    <a href="{% url 'admin_services' %}"> services </a>
+    
+    <a href="{% url 'Create_Mechanic' %}"> Create Mechanic</a>
+    <a href="{% url 'Recent_Services_Request' %}">Recent Services Request</a>
+    <a href="{% url 'assign_job' %}">assign Task</a>
+    <a href="{% url 'assigned_jobs' %}">Recent assigned Task</a>
+<a href="{% url 'admin_payments_report' %}">Payments Report</a>
+  </aside>
+  <main class="admin-main">
+    <div class="admin-header">
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-tag">Customers</span>
+        <h3>{{ total_customers }}</h3>
+        <p>Total registered customers</p>
+      </div>
+
+      <div class="stat-card">
+    <span class="stat-tag">Mechanics</span>
+    <h3>{{ total_mechanics }}</h3>
+    <p>Total mechanics in system</p>
+</div>
+      <div class="stat-card">
+        <span class="stat-tag">Services</span>
+        <h3>{{ total_services }}</h3>
+        <p>Total services </p>
+      </div>
+
+    
+
+      <div class="stat-card">
+        <span class="stat-tag">Pending</span>
+        <h3>{{ pending_services }}</h3>
+        <p>Services waiting assignment</p>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-tag">In Progress</span>
+        <h3>{{ in_progress_services }}</h3>
+        <p>Services being worked on</p>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-tag">Completed</span>
+        <h3>{{ completed_services }}</h3>
+        <p>Finished service jobs</p>
+      </div>
+    </div>
+
+  
+
+ 
+    
+  
+
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    .history-wrapper {
+        padding: 30px;
+        text-align: center;
+        background-color: #f0f8ff;
+    }
+    table {
+        margin: auto;
+        border-collapse: collapse;
+        width: 80%;
+        background-color: #fff;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    th, td {
+        padding: 12px 15px;
+        border: 1px solid #ddd;
+        text-align: center;
+    }
+    th {
+        background-color: #4CAF50;
+        color: white;
+    }
+    tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }
+</style>
+
+<div class="history-wrapper">
+
+    <h2>Payments / Completed Services</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Vehicle No</th>
+                <th>Service Type</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Payment</th>
+                <th>Download Invoice</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for app in appointments %}
+            <tr>
+                <td>{{ app.vehicle_number }}</td>
+                <td>{{ app.service.name }}</td>
+                <td>{{ app.date|date:"M d, Y" }}</td>
+                <td>
+                    {% if app.status == "Completed" %}
+                        <span style="color:green;font-weight:bold;">Completed</span>
+                    {% else %}
+                        <span style="color:orange;font-weight:bold;">{{ app.status }}</span>
+                    {% endif %}
+                </td>
+
+                <!-- PAYMENT STATUS -->
+                <td>
+                    {% if app.invoice.payment_status == "Paid" %}
+                        <span style="color:green;font-weight:bold;">Paid</span>
+                    {% else %}
+                        <a href="{% url 'view_invoice' app.invoice.invoice_id %}"
+                           style="color:red;font-weight:bold;text-decoration:underline;">
+                           Pay Now
+                        </a>
+                    {% endif %}
+                </td>
+
+                <!-- DOWNLOAD BUTTON -->
+                <td>
+                    {% if app.invoice.payment_status == "Paid" %}
+                        <a href="{% url 'download_invoice' app.invoice.invoice_id %}"
+                           style="color:blue;text-decoration:underline;font-weight:bold;">
+                            ⬇ Download Invoice
+                        </a>
+                    {% else %}
+                        <span style="color:gray;">Pay to Download</span>
+                    {% endif %}
+                </td>
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="6">No completed services found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

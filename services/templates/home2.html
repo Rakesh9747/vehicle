@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+<style>
+  .home-page {
+    font-family: 'Poppins', sans-serif;
+    background: #f7f9fc;
+  }
+
+  /* HERO SECTION */
+  .hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 80px 60px;
+    background: #eef3ff;
+    gap: 40px;
+  }
+
+  .hero-text h1 {
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #111827;
+    margin: 0;
+  }
+
+  .hero-text p {
+    font-size: 18px;
+    margin-top: 12px;
+    color: #4b5563;
+  }
+
+  .hero-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 14px 28px;
+    background: #0a4cff;
+    color: white;
+    border-radius: 8px;
+    font-size: 16px;
+    text-decoration: none;
+  }
+  .hero-btn:hover { background: #003cd6; }
+
+  .hero-image img {
+    width: 420px;
+    height: auto;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    display: block;
+  }
+
+  /* SERVICES SECTION */
+  .services-section {
+    padding: 60px;
+    text-align: center;
+  }
+
+  .services-section h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+    font-weight: 700;
+    color: #111827;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .service-card {
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    text-align: center;
+  }
+
+  .service-card h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: #111827;
+  }
+
+  .service-card p {
+    font-size: 14px;
+    color: #4b5563;
+  }
+
+  /* WHY US SECTION */
+  .why-us {
+    padding: 50px 60px;
+    text-align: center;
+  }
+
+  .why-us h2 {
+    font-size: 30px;
+    margin-bottom: 25px;
+    color: #111827;
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .why-card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+  }
+
+  .why-card h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: #111827;
+  }
+
+  .why-card p {
+    font-size: 14px;
+    color: #4b5563;
+  }
+
+  /* FOOTER */
+  .site-footer {
+    background: #111827;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    margin-top: 50px;
+    font-size: 14px;
+  }
+</style>
+
+<div class="home-page">
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Book Your Online Services </h1>
+      <p>Reliable, affordable & professional vehicle services right at your doorstep.</p>
+    </div>
+
+    <div class="hero-image">
+      <!-- Make sure this file exists: static/images/background.png -->
+      <img src="{% static 'images/background.png' %}" alt="Vehicle Service">
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section class="services-section">
+    <h2>Services We Offer</h2>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>Car Wash</h3>
+        <p>Premium exterior & interior cleaning at your home.</p>
+      </div>
+
+      <div class="service-card">
+        <h3>Car Spa</h3>
+        <p>Deep cleaning, polishing and detailing for your car.</p>
+      </div>
+
+      <div class="service-card">
+        <h3>Repairs</h3>
+        <p>Expert mechanics for all minor & major repairs.</p>
+      </div>
+
+      <div class="service-card">
+        <h3>Drivers</h3>
+        <p>Hire professional drivers on hourly or daily basis.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US SECTION -->
+  <section class="why-us">
+    <h2>Why Choose YOYO Vehicle Service?</h2>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <h3>Trusted Professionals</h3>
+        <p>Verified and experienced technicians handle your vehicle.</p>
+      </div>
+
+      <div class="why-card">
+        <h3>Transparent Pricing</h3>
+        <p>No hidden charges – clear and upfront service costs.</p>
+      </div>
+
+      <div class="why-card">
+        <h3>Convenience</h3>
+        <p>Book, track, and manage your services completely online.</p>
+      </div>
+    </div>
+  </section>
+
+
+
+</div>
+
+{% endblock %}

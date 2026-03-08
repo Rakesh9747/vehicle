@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    .profile-container {
+        width: 90%;
+        max-width: 600px;
+        margin: 40px auto;
+        text-align: center;
+        padding: 30px;
+        background: #ffffff;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        font-family: 'Poppins', sans-serif;
+        animation: fadeIn 0.4s ease-in-out;
+    }
+
+    .profile-container h2 {
+        font-size: 28px;
+        margin-bottom: 15px;
+        color: #222;
+    }
+
+    .profile-img {
+        font-size: 80px;
+        color: #007bff;
+        margin-bottom: 10px;
+    }
+
+    .profile-info {
+        text-align: left;
+        margin-top: 20px;
+    }
+
+    .profile-info p {
+        font-size: 18px;
+        margin: 10px 0;
+        padding: 10px;
+        background: #f8f9fa;
+        border-radius: 8px;
+    }
+
+    .profile-info strong {
+        color: #444;
+    }
+
+    .edit-btn {
+        margin-top: 20px;
+        background: #007bff;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .edit-btn:hover {
+        background: #0056b3;
+        transform: translateY(-2px);
+    }
+
+    .back-btn {
+        display: inline-block;
+        margin-top: 20px;
+        color: #007bff;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .back-btn:hover {
+        text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<div class="profile-container">
+    
+    <i class="fa-solid fa-circle-user profile-img"></i>
+    
+    <h2>Your Profile</h2>
+
+    <div class="profile-info">
+        <p><strong>Username:</strong> {{ user.username }}</p>
+        <p><strong>Full Name:</strong> {{ user.first_name }} {{ user.last_name }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Role:</strong>
+            {% if user.is_superuser %}
+                Admin
+            {% elif user.is_staff %}
+                Mechanic
+            {% else %}
+                User
+            {% endif %}
+        </p>
+    </div>
+
+    <a href="{% url 'edit_profile' %}" class="edit-btn">Edit Profile</a>
+    <br>
+   
+
+</div>
+
+{% endblock %}

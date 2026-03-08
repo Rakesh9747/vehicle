@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    .add-service-container {
+        width: 450px;
+        margin: 40px auto;
+        padding: 25px;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .add-service-container h2 {
+        text-align: center;
+        font-size: 24px;
+        margin-bottom: 20px;
+        color: #2563eb;
+        font-weight: 600;
+    }
+
+    .add-service-container button {
+        width: 100%;
+        padding: 12px;
+        background: #2563eb;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    .add-service-container button:hover {
+        background: #1d4ed8;
+    }
+
+    .add-service-container input,
+    .add-service-container textarea,
+    .add-service-container select {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+    }
+</style>
+
+<div class="add-service-container">
+
+    <h2>Add New Service</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">Save Service</button>
+    </form>
+</div>
+
+{% endblock %}

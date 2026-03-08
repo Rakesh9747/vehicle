@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+.card-box {
+  max-width: 450px;
+  margin: 40px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+input {
+  width: 100%; padding: 10px; margin-bottom: 12px;
+  border: 1px solid #ccc; border-radius: 6px;
+}
+.pay-btn {
+  padding: 12px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  width: 100%;
+  border-radius: 8px;
+  font-size: 17px;
+}
+</style>
+
+<div class="card-box">
+  <h2>Card Payment</h2>
+
+  <form method="post">
+    {% csrf_token %}
+    <input type="text" placeholder="Card Number" required>
+    <input type="text" placeholder="Card Holder Name" required>
+    <input type="text" placeholder="MM/YY" required>
+    <input type="password" placeholder="CVV" required>
+
+    <button type="submit" class="pay-btn">Pay ₹{{ invoice.total_amount }}</button>
+  </form>
+</div>
+
+{% endblock %}

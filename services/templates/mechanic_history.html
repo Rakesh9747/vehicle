@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Mechanic Job History</h2>
+
+<ul>
+  {% for h in history %}
+    <li>{{ h.timestamp }} — {{ h.event }}</li>
+  {% empty %}
+    <li>No history</li>
+  {% endfor %}
+</ul>
+
+{% endblock %}

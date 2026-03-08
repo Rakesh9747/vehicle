@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Service System</title>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    {% load static %}
+
+    <style>
+        {% block extra_css %}{% endblock %}
+        body { margin: 0; font-family: Arial; background: #f4f6f9; }
+
+        /* NAVBAR */
+        .navbar {
+            background: #222;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .navbar ul {
+            list-style: none; margin: 0; padding: 0;
+            display: flex; gap: 20px;
+        }
+
+        .navbar ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .navbar ul li a:hover {
+            color: #00A2FF;
+        }
+
+        /* DROPDOWN */
+        .profile-menu { position: relative; }
+        .profile-btn { cursor: pointer; color: white; font-size: 17px; }
+
+        .dropdown {
+            display: none;
+            position: absolute;
+            background: white;
+            right: 0;
+            top: 35px;
+            min-width: 160px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .dropdown a {
+            padding: 12px;
+            display: block;
+            text-decoration: none;
+            color: #333;
+            border-bottom: 1px solid #eee;
+        }
+
+        .dropdown a:hover { background: #e5e5e5; }
+
+        .show-dropdown { display: block; }
+    </style>
+</head>
+
+<body>
+
+<!-- SWEET ALERTS -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+{% if messages %}
+<script>
+{% for msg in messages %}
+Swal.fire({
+    title: "{{ msg }}",
+    icon: "success",
+    toast: true,
+    position: "top-end",
+    timer: 2000,
+    showConfirmButton: false
+});
+{% endfor %}
+</script>
+{% endif %}
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="site-name" style="display:flex; align-items:center;">
+        <img src="{% static 'images/logo.png' %}" style="height:45px; width:auto; display:block;">
+    </div>
+
+    <ul>
+        {% if user.is_authenticated %}
+            {% if user.profile.role == "User" %}
+                <li><a href="{% url 'home2' %}">Home</a></li>
+                <li><a href="{% url 'services' %}">Services</a></li>
+                <li><a href="{% url 'history' %}">History</a></li>
+                <li><a href="{% url 'user_payments_history' %}">Payments</a></li>
+                <li><a href="{% url 'help' %}">Help</a></li>
+
+            {% elif user.profile.role == "Mechanic" %}
+                <li><a href="{% url 'mechanic_home' %}">Home</a></li>
+                <li><a href="{% url 'mechanic_help' %}">Help</a></li>
+
+            {% elif user.profile.role == "Admin" %}
+                <li><a href="{% url 'admin_dashboard' %}">Home</a></li>
+            {% endif %}
+
+        {% else %}
+            <li><a href="{% url 'home2' %}">Home</a></li>
+            <li><a href="{% url 'services' %}">Services</a></li>
+            <li><a href="{% url 'login' %}">Login</a></li>
+            <li><a href="{% url 'signup' %}">Signup</a></li>
+        {% endif %}
+
+        {% if user.is_authenticated %}
+        <li class="profile-menu">
+            <span class="profile-btn">
+                <i class="fa-solid fa-user-circle"></i> {{ user.username }}
+            </span>
+
+            <div class="dropdown" id="profileDropdown">
+                <a href="{% url 'profile' %}" style="color:blue;"><i class="fa fa-user"></i> Profile</a>
+
+                <a href="{% url 'change_password' %}" style="color:green;">
+                    <i class="fa fa-key"></i> Change Password
+                </a>
+
+                <a href="{% url 'logout' %}" style="color:red;">
+                    <i class="fa fa-power-off"></i> Logout
+                </a>
+            </div>
+        </li>
+        {% endif %}
+    </ul>
+</div>
+
+<!-- CONTENT BLOCK -->
+{% block content %}
+{% endblock %}
+
+<!-- GLOBAL FOOTER -->
+
+
+<!-- JS -->
+<script>
+    const btn = document.querySelector(".profile-btn");
+    const drop = document.getElementById("profileDropdown");
+
+    if (btn) {
+        btn.onclick = () => drop.classList.toggle("show-dropdown");
+    }
+
+    window.onclick = (e) => {
+        if (!e.target.matches('.profile-btn') && !e.target.matches('.fa-user-circle')) {
+            if (drop && drop.classList.contains("show-dropdown")) {
+                drop.classList.remove("show-dropdown");
+            }
+        }
+    };
+</script>
+
+</body>
+</html>

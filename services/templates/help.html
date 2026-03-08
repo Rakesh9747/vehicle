@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    .help-wrapper {
+        font-family: 'Poppins', sans-serif;
+        background: #fff3cd;
+        text-align: center;
+        padding: 50px;
+        border-radius: 12px;
+        width: 80%;
+        max-width: 700px;
+        margin: 40px auto;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .help-wrapper h2 {
+        color: #856404;
+        font-size: 28px;
+        font-weight: bold;
+    }
+
+    .help-wrapper p {
+        max-width: 500px;
+        margin: 15px auto;
+        color: #5a4503;
+        font-size: 16px;
+    }
+
+    .help-wrapper a {
+        color: #856404;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 16px;
+    }
+
+    .help-wrapper a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<div class="help-wrapper">
+    <h2>Help & Support</h2>
+
+    <p>If you face any issues with our service, please contact us at:</p>
+
+    <p><strong>Email:</strong> support@vehicleservice.com</p>
+    <p><strong>Phone:</strong> +91 90000 11111</p>
+
+    <a href="{% url 'home2' %}">⬅ Back to Home</a>
+</div>
+
+{% endblock %}

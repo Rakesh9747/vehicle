@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+.dashboard-box {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Title */
+.page-title {
+    text-align: center;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* Summary Cards */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.card {
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid #d1d5db;
+}
+
+.card h3 {
+    margin: 0;
+    font-size: 22px;
+    color: #2563eb;
+}
+
+.card p {
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+/* Filter Section */
+.filter-box {
+    padding: 15px;
+    background: #f3f4f6;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.filter-box input {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    margin-right: 10px;
+    font-size: 14px;
+}
+
+/* Buttons */
+.filter-btn {
+    padding: 10px 15px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.download-btn {
+    padding: 10px 15px;
+    background: #10b981;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+/* Table */
+table {
+    margin-top: 20px;
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th {
+    background: #2563eb;
+    color: white;
+    padding: 12px;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* Method Badge */
+.method-badge {
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    color: white;
+}
+
+.upi { background: #0ea5e9; }
+.cash { background: #10b981; }
+.card { background: #f97316; }
+
+</style>
+
+<div class="dashboard-box">
+
+    <h2 class="page-title">Payments Report</h2>
+
+    <!-- Summary Cards -->
+    <div class="stats-grid">
+        <div class="card">
+            <h3>₹{{ total_revenue }}</h3>
+            <p>Total Revenue</p>
+        </div>
+
+        <div class="card">
+            <h3>{{ total_payments }}</h3>
+            <p>Total Payments</p>
+        </div>
+
+        <div class="card">
+            <h3>{{ payments_today }}</h3>
+            <p>Today's Payments</p>
+        </div>
+
+        <div class="card">
+            <h3>{{ payments_month }}</h3>
+            <p>This Month</p>
+        </div>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="filter-box">
+
+        <form method="GET">
+            <label>From:</label>
+            <input type="date" name="start_date" value="{{ start_date }}">
+
+            <label>To:</label>
+            <input type="date" name="end_date" value="{{ end_date }}">
+
+            <button class="filter-btn" type="submit">Filter</button>
+
+            <button type="button" class="download-btn" onclick="downloadPDF()">
+                ⬇ Download PDF
+            </button>
+        </form>
+
+    </div>
+
+    <!-- Table -->
+    <table>
+        <tr>
+            <th>User</th>
+            <th>Service</th>
+            <th>Amount</th>
+            <th>Method</th>
+            <th>Date</th>
+        </tr>
+
+        {% for p in payments %}
+        <tr>
+            <td>{{ p.user.username }}</td>
+            <td>{{ p.service.name }}</td>
+            <td>₹{{ p.amount }}</td>
+
+            <td>
+                <span class="method-badge 
+                    {% if p.payment_method == 'UPI' %}upi
+                    {% elif p.payment_method == 'Cash' %}cash
+                    {% else %}card{% endif %}">
+                    {{ p.payment_method }}
+                </span>
+            </td>
+
+            <td>{{ p.payment_date|date:"d M Y — H:i" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">No payments found.</td></tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+<!-- JS Validation -->
+<script>
+function downloadPDF() {
+    let start = document.querySelector('input[name="start_date"]').value;
+    let end = document.querySelector('input[name="end_date"]').value;
+
+    if (!start && !end) {
+        alert("Please select a date");
+        return;
+    }
+
+    if (!start || !end) {
+        alert("Please select both dates");
+        return;
+    }
+
+    window.location.href =
+      `/dashboard/payments/report/download/pdf/?start_date=${start}&end_date=${end}`;
+}
+</script>
+
+{% endblock %}

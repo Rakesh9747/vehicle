@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    .create-container {
+        width: 380px;
+        background: #ffffff;
+        margin: 40px auto;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        font-family: 'Poppins', sans-serif;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 15px;
+        color: #333;
+    }
+
+    label {
+        display: block;
+        margin-top: 12px;
+        font-weight: bold;
+        color: #444;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 6px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        background: #fafafa;
+        font-size: 15px;
+    }
+
+    input:focus {
+        outline: none;
+        border-color: #007bff;
+        background: #eef5ff;
+    }
+
+    button {
+        margin-top: 20px;
+        width: 100%;
+        background: #007bff;
+        color: white;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #0056b3;
+        transform: translateY(-2px);
+    }
+
+    .msg {
+        text-align: center;
+        color: green;
+        margin-top: 15px;
+        font-weight: 500;
+    }
+</style>
+
+<div class="create-container">
+    <h2>Create Mechanic</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label>Mechanic Name:</label>
+        <input type="text" name="name" required>
+
+        <label>Skill / Expertise:</label>
+        <input type="text" name="skill" placeholder="e.g., Engine Specialist">
+
+        <label>Phone Number:</label>
+        <input type="text" name="contact" placeholder="Mechanic Contact">
+        <label>Password:</label>
+<input type="password" name="password" required>
+
+        <button type="submit">Create Mechanic</button>
+    </form>
+
+    {% for message in messages %}
+        <p class="msg">{{ message }}</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

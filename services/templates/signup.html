@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+    .body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #9face6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .signup-container {
+      background: #fff;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      width: 320px;
+    }
+
+    .signup-container h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #333;
+    }
+
+    .signup-container input[type="text"],
+    .signup-container input[type="password"],
+    .signup-container input[type="email"],
+    .signup-container input[type="tel"],
+    .signup-container select {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      background-color: #f9f9f9;
+    }
+
+    .signup-container button {
+      width: 100%;
+      padding: 12px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .signup-container button:hover {
+      background-color: #45a049;
+    }
+
+    .signup-container .login-link {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .signup-container a {
+      color: #007BFF;
+      text-decoration: none;
+    }
+
+    .signup-container a:hover {
+      text-decoration: underline;
+    }
+{% endblock %}
+
+{% block content %}
+<div class="signup-container">
+    <h2>Create Account</h2>
+
+    {% if messages %}
+      {% for message in messages %}
+        <p style="color:red; text-align:center;">{{ message }}</p>
+      {% endfor %}
+    {% endif %}
+
+    <form method="post" action="{% url 'signup' %}">
+      {% csrf_token %}
+      <input type="text" name="username" placeholder="Username" required>
+      <input type="email" name="email" placeholder="Email" required>
+<input type="password" name="password"
+       placeholder="Password"
+       pattern="(?=.*[0-9])(?=.*[!@#$%^&*])[A-Za-z0-9!@#$%^&*]{8,}"
+       title="Password must be at least 8 characters long and include at least one number and one special character"
+       required>
+
+      <input type="tel" name="phone"
+             placeholder="Enter your phone number"
+             pattern="[0-9]{10}"
+             title="Phone number must be 10 digits"
+             required>
+
+      <button type="submit">Sign Up</button>
+    </form>
+
+    <div class="login-link">
+      Already have an account? <a href="{% url 'login' %}">Login</a>
+    </div>
+</div>
+{% endblock %}

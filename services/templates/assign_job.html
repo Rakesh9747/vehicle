@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+.section-block { margin-top: 25px; }
+.section-block h3 { margin-bottom: 8px; text-align: center; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+th, td {
+    border-bottom: 1px solid #e5e7eb;
+    padding: 10px;
+    text-align: center;
+}
+th {
+    background: #2563eb;
+    color: white;
+}
+tr:hover {
+    background: #f3f4f6;
+}
+.pill-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  color: white;
+}
+.pill-pending { background: #f97316; }
+.pill-progress { background: #0ea5e9; }
+.pill-completed { background: #16a34a; }
+
+</style>
+
+<div class="section-block">
+  <h3>Assign Task</h3>
+
+ <table>
+    <tr>
+      <th>Customer</th>
+      <th>Service Type</th>
+      <th>Vehicle No</th>
+      <th>Date</th>
+      <th>Status</th>
+      <th>Assign Mechanic</th>
+    </tr>
+
+    {% for app in pending_appointments %}
+    <tr>
+      <td>{{ app.customer.name }}</td>
+      <td>{{ app.service.name }}</td>
+    <td>{{ app.vehicle_number }}</td>
+      <td>{{ app.date|date:"d M Y" }}</td>
+
+      <td>
+        <span class="pill-badge pill-pending">Scheduled</span>
+      </td>
+
+      <td>
+        <form method="post" action="{% url 'assign_job'%}" style="display:flex; gap:5px;">
+            {% csrf_token %}
+            <input type="hidden" name="app_id" value="{{ app.app_id }}">
+
+          <select name="mechanic_id" required>
+    <option value="">Select</option>
+    {% for m in mechanics %}
+        <option value="{{ m.mechanic_id }}">
+            {{ m.name }} — ({{ m.skill }})
+        </option>
+    {% endfor %}
+</select>
+
+
+            <button type="submit" style="padding:5px 10px;">Assign</button>
+        </form>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6">No recent services found.</td></tr>
+    {% endfor %}
+</table>
+
+</div>
+
+{% endblock %}

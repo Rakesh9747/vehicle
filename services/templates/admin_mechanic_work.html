@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Mechanic Work Overview</h2>
+
+<form method="get" style="margin-bottom:15px;">
+  <label>Filter by Mechanic:</label>
+  <select name="mechanic" onchange="this.form.submit()">
+    <option value="">All</option>
+    {% for m in mechanics %}
+      <option value="{{ m.id }}" {% if selected_mechanic == m.id|stringformat:"s" %}selected{% endif %}>
+        {{ m.username }}
+      </option>
+    {% endfor %}
+  </select>
+</form>
+
+<table>
+  <tr>
+    <th>Mechanic</th>
+    <th>Customer</th>
+    <th>Vehicle</th>
+    <th>Service Type</th>
+    <th>Status</th>
+    <th>Notes</th>
+    <th>Last Updated</th>
+  </tr>
+
+  {% for s in services %}
+  <tr>
+    <td>{{ s.mechanic.username }}</td>
+    <td>{{ s.user.username }} ({{ s.user.profile.phone }})</td>
+    <td>{{ s.vehicle_number }}</td>
+    <td>{{ s.service_type.name }}</td>
+    <td>{{ s.status }}</td>
+    <td style="text-align:left;">{{ s.mechanic_notes|default:"-" }}</td>
+    <td>{{ s.updated_at|date:"d M Y H:i" }}</td>
+  </tr>
+  {% empty %}
+  <tr>
+    <td colspan="7">No mechanic work records.</td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% endblock %}

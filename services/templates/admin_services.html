@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2> Services</h2>
+
+<a href="{% url 'add_service_type' %}">
+    <button style="padding:10px; background:green; color:white; border:none; border-radius:6px;">
+        Add New Service
+    </button>
+</a>
+
+<table border="1" cellpadding="10" style="margin-top:20px; width:100%;">
+    <tr>
+        <th>Photo</th>
+        <th>Name</th>
+        <th>Cost</th>
+        <th>Description</th>
+        <th>Action</th>
+    </tr>
+
+    {% for s in services %}
+    <tr>
+        <td>
+            {% if s.photo %}
+            <img src="{{ s.photo.url }}" width="80">
+            {% else %}
+            No Image
+            {% endif %}
+        </td>
+
+        <td>{{ s.name }}</td>
+        <td>₹{{ s.cost }}</td>
+        <td>{{ s.description }}</td>
+
+        <td>
+              <a href="{% url 'edit_service_type' s.id %}" style="color:red; font-weight:bold;">
+                Edit |
+            </a>
+
+            <a href="{% url 'delete_service' s.id %}" 
+               style="color:red; font-weight:bold;">Delete</a>
+        </td>
+    </tr>
+
+    {% empty %}
+    <tr><td colspan="5">No services found.</td></tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
